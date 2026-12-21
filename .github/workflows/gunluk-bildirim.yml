@@ -1,0 +1,29 @@
+name: Günlük bildirim
+on:
+  schedule:
+    - cron: '23 5 * * *' # 08.23 İstanbul; 09.00'a kadar bekler
+  workflow_dispatch: {} # elle başlatınca hemen gönderir
+permissions:
+  contents: read
+  actions: write
+concurrency: gunluk-bildirim
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+        working-directory: send
+      - run: node send.mjs
+        working-directory: send
+        env:
+          BILDIRIM_KODU: ${{ secrets.BILDIRIM_KODU }}
+          BEKLE: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      # GitHub, 60 gün değişmeyen herkese açık depolarda planlı işleri kapatır; bu adım açık tutar.
+      - if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/gunluk-bildirim.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

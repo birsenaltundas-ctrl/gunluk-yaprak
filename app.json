@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Günlük Yaprak",
+    "slug": "gunluk-yaprak",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ornek.gunlukyaprak",
+      "config": { "usesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "com.ornek.gunlukyaprak",
+      "adaptiveIcon": {
+        "backgroundColor": "#c4162a",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": { "favicon": "./assets/favicon.png" },
+    "plugins": [
+      ["expo-notifications", { "icon": "./assets/notification-icon.png", "color": "#c4162a", "enableRemoteNotifications": false }]
+    ]
+  }
+}
